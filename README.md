@@ -12,7 +12,7 @@ openclaw models list --refresh --provider 0g   # load 0G's model list once
 ```
 
 Then pick a model such as `0g/glm-5.3-flash`. Keep the key out of chat transcripts: set it in your
-shell or through `openclaw onboard --og-api-key`, never paste it into a conversation.
+shell or through `openclaw onboard --zg-api-key`, never paste it into a conversation.
 
 ## What it does
 
@@ -29,7 +29,7 @@ shell or through `openclaw onboard --og-api-key`, never paste it into a conversa
 `ZG_BASE_URL` points it at another 0G router, e.g. staging (`https://router-api-staging.0g.ai/v1`).
 
 Before 0.2.0 the variables were `OG_API_KEY` and `OG_BASE_URL`. Both still work; when both names
-are set, the `ZG_` one wins.
+are set, the `ZG_` one wins. The onboarding flag `--og-api-key` is now `--zg-api-key`.
 
 ## Disclosure
 
