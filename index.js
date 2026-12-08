@@ -1,12 +1,19 @@
 // OpenClaw provider for 0G Private Computer (https://pc.0g.ai): every chat model 0G's router serves,
-// read from its public catalog, sent as OpenAI chat completions. Set OG_API_KEY to use it.
+// read from its public catalog, sent as OpenAI chat completions. Set ZG_API_KEY to use it (the older
+// OG_API_KEY still works; when both are set, ZG_API_KEY wins).
 import { definePluginEntry } from "openclaw/plugin-sdk/plugin-entry";
 import { createProviderApiKeyAuthMethod } from "openclaw/plugin-sdk/provider-auth";
 import { FALLBACK_MODELS, toModels } from "./models.js";
 
 const PROVIDER = "0g";
-// OG_BASE_URL points it elsewhere, e.g. staging (https://router-api-staging.0g.ai/v1).
-const BASE_URL = (process.env.OG_BASE_URL || "https://router-api.0g.ai/v1").replace(/\/+$/, "");
+// ZG_BASE_URL points it elsewhere, e.g. staging (https://router-api-staging.0g.ai/v1); the older
+// OG_BASE_URL still works, and ZG_BASE_URL wins when both are set.
+const BASE_URL = (process.env.ZG_BASE_URL || process.env.OG_BASE_URL || "https://router-api.0g.ai/v1").replace(
+	/\/+$/,
+	"",
+);
+// OpenClaw reads the key from these in order: the first one set wins.
+const ENV_VARS = ["ZG_API_KEY", "OG_API_KEY"];
 // The catalog is public; a slow or unreachable router must not hold up model listing for long.
 const CATALOG_TIMEOUT_MS = 10000;
 // OpenClaw's own attribution set: 0G's router files these requests under client "openclaw".
@@ -43,7 +50,7 @@ export default definePluginEntry({
 		api.registerProvider({
 			id: PROVIDER,
 			label: "0G Private Computer",
-			envVars: ["OG_API_KEY"],
+			envVars: ENV_VARS,
 			auth: [
 				createProviderApiKeyAuthMethod({
 					providerId: PROVIDER,
@@ -52,7 +59,7 @@ export default definePluginEntry({
 					hint: "API key (sk-...) from https://pc.0g.ai",
 					optionKey: "ogApiKey",
 					flagName: "--og-api-key",
-					envVar: "OG_API_KEY",
+					envVar: "ZG_API_KEY",
 					promptMessage: "Enter your 0G Private Computer API key",
 					defaultModel: `${PROVIDER}/glm-5.3-flash`,
 					expectedProviders: [PROVIDER],

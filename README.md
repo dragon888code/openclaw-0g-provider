@@ -7,7 +7,7 @@ model 0G's router serves, sent as OpenAI chat completions to `https://router-api
 
 ```sh
 openclaw plugins install clawhub:openclaw-0g-pc
-export OG_API_KEY=sk-...        # an API key from https://pc.0g.ai
+export ZG_API_KEY=sk-...        # an API key from https://pc.0g.ai
 openclaw models list --refresh --provider 0g   # load 0G's model list once
 ```
 
@@ -26,14 +26,17 @@ shell or through `openclaw onboard --og-api-key`, never paste it into a conversa
 - Requests carry OpenClaw's attribution headers: `X-Title: OpenClaw` and
   `HTTP-Referer: https://openclaw.ai`.
 
-`OG_BASE_URL` points it at another 0G router, e.g. staging (`https://router-api-staging.0g.ai/v1`).
+`ZG_BASE_URL` points it at another 0G router, e.g. staging (`https://router-api-staging.0g.ai/v1`).
+
+Before 0.2.0 the variables were `OG_API_KEY` and `OG_BASE_URL`. Both still work; when both names
+are set, the `ZG_` one wins.
 
 ## Disclosure
 
 - Registers one model provider (`0g`) and nothing else: no tools, hooks, commands or background
   processes.
-- Network: inference requests go to `router-api.0g.ai` (or `OG_BASE_URL`) through OpenClaw's own
-  client with `OG_API_KEY`. Listing models makes one unauthenticated `GET /v1/models` to the same
+- Network: inference requests go to `router-api.0g.ai` (or `ZG_BASE_URL`) through OpenClaw's own
+  client with `ZG_API_KEY`. Listing models makes one unauthenticated `GET /v1/models` to the same
   host.
 - Reads and writes no files; stores no credentials.
 
